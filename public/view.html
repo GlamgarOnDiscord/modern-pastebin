@@ -26,6 +26,9 @@
     
     <!-- Marked.js for Markdown rendering -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.4/lib/marked.umd.js"></script>
+
+    <!-- DOMPurify sanitizes the rendered Markdown -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.2/purify.min.js" integrity="sha512-Ox8gQkEexuV60jcMycUagqMSuE+FDd0q2wwmovMYZNjWF3MmftpvKmdw++mtptUELiIUlQJMJ5G8P0RQ9Ju0Zg==" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -252,28 +255,20 @@
 
         function applyMarkdown() {
             const container = document.getElementById('markdownContent');
-            // Configure marked for security: disable raw HTML in markdown
+            // Never render unsanitized HTML if the sanitizer failed to load
+            if (!window.DOMPurify) {
+                container.textContent = rawContent;
+                return;
+            }
             const rendered = marked.parse(rawContent || "", {
               breaks: true,
               gfm: true,
             });
-            // Strip any raw HTML tags from the rendered output for safety
-            const temp = document.createElement('div');
-            temp.innerHTML = rendered;
-            // Remove script tags and event handlers
-            temp.querySelectorAll('script, iframe, object, embed, form').forEach(el => el.remove());
-            temp.querySelectorAll('*').forEach(el => {
-              for (const attr of [...el.attributes]) {
-                if (attr.name.startsWith('on') || attr.value.startsWith('javascript:')) {
-                  el.removeAttribute(attr.name);
-                }
-              }
-              // Remove href="javascript:..."
-              if (el.tagName === 'A' && el.getAttribute('href')?.startsWith('javascript:')) {
-                el.removeAttribute('href');
-              }
+            container.innerHTML = DOMPurify.sanitize(rendered, {
+              USE_PROFILES: { html: true },
+              FORBID_TAGS: ['form', 'style'],
+              FORBID_ATTR: ['style'],
             });
-            container.innerHTML = temp.innerHTML;
         }
 
         function applyRawView() {
