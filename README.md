@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/github/forks/GlamgarOnDiscord/modern-pastebin?style=social" alt="Forks" />
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" />
   <img src="https://img.shields.io/badge/Stack-Vanilla_JS_·_HTML_·_CSS-F7DF1E" alt="Tech Stack" />
-  <img src="https://img.shields.io/badge/Database-Vercel_KV-000000" alt="Vercel KV" />
+  <img src="https://img.shields.io/badge/Database-Upstash_Redis-00E9A3" alt="Upstash Redis" />
   <img src="https://img.shields.io/badge/built%20by-GlamgarOnDiscord-10b981" alt="Author" />
 </p>
 
@@ -39,7 +39,7 @@
 
 | Variable | Purpose |
 |---|---|
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Redis (Vercel KV / Upstash). Absent locally: in-memory store |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis. Absent locally: in-memory store |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob. Absent locally: files stored under `.local-blob/` |
 | `CRON_SECRET` | Protects `/api/cron/cleanup` (set automatically by Vercel Cron) |
 
@@ -63,7 +63,7 @@
 
 **Scribble** is an engineering-centric alternative to traditional pastebins. It features a product-first, terminal-inspired dark mode interface that respects your time. Share code snippets, notes, or configuration files instantly without signing up.
 
-The system is built upon a high-performance **Vercel Serverless** backend, utilizing **Upstash Redis (Vercel KV)** for sub-millisecond data retrieval.
+The system is built upon a high-performance **Vercel Serverless** backend, utilizing **Upstash Redis** for sub-millisecond data retrieval.
 
 ---
 
@@ -87,7 +87,7 @@ modern-pastebin/
 │   ├── drive.js            ← POST / GET / DELETE drives
 │   ├── files/              ← token (upload grant), commit, op (rename/move/delete/mkdir), get (stream)
 │   └── cron/cleanup.js     ← Orphaned blob cleanup
-├── lib/                    ← db (KV or memory), storage (Blob or disk), tree (pure ops), owner, limits
+├── lib/                    ← db (Redis or memory), storage (Blob or disk), tree (pure ops), owner, limits
 ├── test/                   ← node --test unit tests
 └── server.js               ← Local dev server routing /api/* to the same handlers
 ```
@@ -106,7 +106,7 @@ User Browser
            ▼
 ┌─────────────────────┐
 │  Upstash Redis       │  Single Hash per paste
-│  (Vercel KV)         │  Auto-expiry via TTL
+│  (REST API)          │  Auto-expiry via TTL
 └─────────────────────┘
 ```
 
@@ -161,7 +161,7 @@ Switch between three rendering modes instantly:
 
 ### Local Development
 
-Clone the repository and run the local, in-memory Node server (zero external dependencies required for local testing):
+Requires Node.js 22 or later. Clone the repository and run the local, in-memory Node server (zero external dependencies required for local testing):
 
 ```bash
 git clone https://github.com/GlamgarOnDiscord/modern-pastebin.git
