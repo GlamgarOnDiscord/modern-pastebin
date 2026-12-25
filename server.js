@@ -122,5 +122,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`\n  Scribble is running at http://localhost:${PORT}`);
-  console.log(`  KV: ${isLocalKv ? "in-memory" : "Vercel KV"}  Blob: ${isLocalStorage ? ".local-blob/" : "Vercel Blob"}\n`);
+  console.log(`  KV: ${isLocalKv ? "in-memory" : "Upstash Redis"}  Blob: ${isLocalStorage ? ".local-blob/" : "Vercel Blob"}\n`);
 });

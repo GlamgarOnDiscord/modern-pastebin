@@ -9,7 +9,7 @@
 
   const CONCURRENCY = 3;
   const MAX_FILE_SIZE = 100 * 1024 * 1024;
-  const FFLATE_URL = "https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js";
+  const FFLATE_URL = "https://cdn.jsdelivr.net/npm/fflate@0.8.4/umd/index.js";
 
   const EXT_MIME = {
     js: "text/javascript", mjs: "text/javascript", cjs: "text/javascript", jsx: "text/javascript",
