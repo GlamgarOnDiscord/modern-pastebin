@@ -79,7 +79,7 @@ export default async function handler(req, res) {
       viewerCount,
       ttl: paste.ttl || "24h",
       burnAfterReading: paste.burnAfterReading === "true",
-      createdAt: paste.createdAt,
+      createdAt: Number(paste.createdAt),
       role: token === paste.adminToken ? "admin" : "viewer",
       files: listing.files,
       totalSize: listing.totalSize,

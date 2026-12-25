@@ -81,7 +81,7 @@ async function readDrive(req, res) {
     name: owner.name || "",
     role,
     ttl: owner.ttl || "24h",
-    createdAt: owner.createdAt,
+    createdAt: Number(owner.createdAt),
     burnAfterReading: owner.burnAfterReading === "true",
     allowViewerUpload: owner.allowViewerUpload === "true",
     quota: QUOTAS.drive,

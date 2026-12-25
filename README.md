@@ -127,8 +127,8 @@ User Browser
 |---|---|
 | **Tokens** | `crypto.randomUUID()` — cryptographically secure, unguessable |
 | **PIN** | Timing-safe comparison via `crypto.timingSafeEqual` — prevents brute-force timing attacks |
-| **XSS** | All user content rendered via `textContent` (DOM API) — zero `innerHTML` on untrusted data |
-| **Markdown** | DOM sanitization strips `<script>`, `<iframe>`, `on*` handlers, and `javascript:` URLs |
+| **XSS** | All user content rendered via `textContent` (DOM API) — rendered Markdown is the only HTML, and it is sanitized |
+| **Markdown** | Sanitized with DOMPurify: scripts, event handlers and unsafe URLs are removed |
 | **Input** | Server-side validation: 100KB content limit, 4-8 char alphanumeric PIN, 500 char comments, 50 max |
 | **Headers** | `X-Content-Type-Options`, `X-Frame-Options: DENY`, `X-XSS-Protection`, `Referrer-Policy` |
 | **IDs** | Alphanumeric-only validation prevents Redis key injection |
